@@ -1,6 +1,3 @@
-"""
-Gunicorn configuration for production deployment
-"""
 import multiprocessing
 import os
 

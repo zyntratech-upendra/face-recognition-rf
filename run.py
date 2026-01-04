@@ -1,7 +1,3 @@
-#!/usr/bin/env python3
-"""
-Production-ready startup script for the Digital Facial Recognition Attendance System
-"""
 import uvicorn
 import os
 import sys
