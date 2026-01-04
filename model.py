@@ -23,10 +23,6 @@ def crop_face_and_embed(bgr_image, detection):
     return emb
 
 def extract_embedding_for_image(stream_or_bytes):
-    """
-    Extract face embedding from image stream or bytes.
-    Accepts file-like objects (io.BytesIO, file streams, etc.)
-    """
     import mediapipe as mp
     mp_face = mp.solutions.face_detection.FaceDetection(model_selection=1, min_detection_confidence=0.5)
     # read image from stream into numpy BGR
@@ -56,15 +52,7 @@ def predict_with_model(clf, emb):
     conf = float(proba[idx])
     return label, conf
 
-# ---- Training function used in background ----
 def train_model_background(dataset_dir, progress_callback=None):
-    """
-    dataset_dir/
-        student_id/
-            img1.jpg
-            img2.jpg
-    progress_callback(progress_percent, message) -> optional
-    """
     import mediapipe as mp
     mp_face = mp.solutions.face_detection.FaceDetection(model_selection=1, min_detection_confidence=0.5)
 
@@ -92,7 +80,7 @@ def train_model_background(dataset_dir, progress_callback=None):
             y.append(int(sid))
         processed += 1
         if progress_callback:
-            pct = int((processed/total_students)*80)  # training progress up to 80% during feature extraction
+            pct = int((processed/total_students)*80)
             progress_callback(pct, f"Processed {processed}/{total_students} students")
 
     if len(X) == 0:

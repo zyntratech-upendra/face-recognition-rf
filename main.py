@@ -1,7 +1,3 @@
-"""
-FastAPI Application for Digital Facial Recognition Attendance System
-Production-ready implementation with proper error handling and async support
-"""
 import os
 import io
 import threading
@@ -107,7 +103,6 @@ init_db()
 
 # ---------- Train Status Helpers ----------
 def write_train_status(status_dict: dict):
-    """Write training status to file"""
     try:
         with open(TRAIN_STATUS_FILE, "w") as f:
             json.dump(status_dict, f)
@@ -116,7 +111,6 @@ def write_train_status(status_dict: dict):
 
 
 def read_train_status() -> dict:
-    """Read training status from file"""
     try:
         if not TRAIN_STATUS_FILE.exists():
             return {"running": False, "progress": 0, "message": "Not trained"}
